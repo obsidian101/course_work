@@ -62,6 +62,7 @@ def missing_value(df_clean, df):
     df_clean = df_clean.drop_duplicates()
     len_df_after = len(df_clean)
     count_replace_missing = len_df_before - len_df_after
+    count_del = 0
     for i in range(len(df_clean.columns)):
         df_NoN_columns[i] = f'{df_NoN.columns[i]}_NoN'
         df_NoN.columns = df_NoN_columns
@@ -80,6 +81,7 @@ def missing_value(df_clean, df):
                 count_replace_missing += df_clean.iloc[:, i].isnull().sum()
                 df_clean.iloc[:, i] = df_clean.iloc[:, i].interpolate(method='linear')
             elif (count_missing / len(df)) * 100 >= 25:
+                count_del += df_clean.iloc[:, i].isnull().sum()
                 list_warning_columns[f'{df_clean.columns[i]}_удалено'] = len(df_clean)
                 df_clean[df_clean.columns[i]] = df_clean[df_clean.columns[i]].isnull().astype(int)
         else:
@@ -96,11 +98,11 @@ def df_clean_nanvaluse(df_NoN, df_clean, df_NoN_columns):
         df_NoN.columns = df_NoN_columns
     return df_clean_NoN
 
-def info_replace_before(df,ful_count_missing,count_replace_missing, df_clean,list_warning_columns,columns_replace_type):
+def info_replace_before(count_del,ful_count_missing,count_replace_missing, df_clean,list_warning_columns,columns_replace_type):
     info_replce = {
         'кол пропусков в базе' : ful_count_missing,
         'кол замен в базе' : count_replace_missing,
-        'кол удаленных элементов в базе' : df.size - df_clean.size,
+        'кол удаленных элементов в базе' : count_del,
         'Столбцы требующие внимания к содержанию' : list_warning_columns,
         'столбцы в которых изменены тип данных с str в numeric или datetime' : columns_replace_type
     }
