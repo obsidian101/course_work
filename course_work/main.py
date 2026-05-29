@@ -46,11 +46,11 @@ def main():
 
     df_clean, list_emissins, count_emissions = del_emissions(df_clean)
 
-    df_clean, count_missing, count_replace_missing, list_warning_columns, df_NoN, df_NoN_columns = missing_value(df_clean, df)
+    df_clean, count_missing, count_replace_missing, list_warning_columns, df_NoN, df_NoN_columns, count_del = missing_value(df_clean, df)
 
     df_clean_NoN = df_clean_nanvaluse(df_NoN, df_clean, df_NoN_columns)
 
-    info_replace = info_replace_before(df, ful_count_missing, count_replace_missing, df_clean, list_warning_columns,
+    info_replace = info_replace_before(count_del, ful_count_missing, count_replace_missing, df_clean, list_warning_columns,
                                        columns_replace_type)
 
     estimation = estm(df_clean, df)
